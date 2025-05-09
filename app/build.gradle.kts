@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.gms.google.services)
 }
 
@@ -31,43 +30,36 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
 }
 
 dependencies {
-
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
+    implementation(libs.appcompat)
     implementation(libs.material)
-    implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.media3.ui)
-    implementation(libs.firebase.auth)
-    implementation(libs.firebase.storage)
-    implementation(libs.firebase.firestore)
-    implementation(libs.androidx.media3.exoplayer)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-
-
-    implementation("com.google.firebase:firebase-storage")
-    implementation ("com.google.firebase:firebase-storage-ktx:20.3.0")
-    implementation ("com.google.firebase:firebase-firestore-ktx:24.8.0")
-    implementation ("com.google.android.exoplayer:exoplayer:2.19.1")
-    implementation("com.firebaseui:firebase-ui-auth:9.0.0")
-    implementation (platform("com.google.firebase:firebase-bom:32.7.0")) // or latest
-
-    implementation(platform("com.google.firebase:firebase-bom:33.12.0"))
-    implementation("com.google.firebase:firebase-storage")
-
-    implementation ("com.google.firebase:firebase-storage-ktx:20.3.0")
-    implementation ("com.google.firebase:firebase-firestore-ktx:24.8.0")
-    implementation ("com.google.android.exoplayer:exoplayer:2.19.1")
-
-    implementation ("com.google.android.gms:play-services-auth:20.0.1")
+    implementation(libs.activity)
+    implementation(libs.constraintlayout)
+    
+    // Firebase
+    implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
+    implementation("com.google.firebase:firebase-auth-ktx")
+    implementation("com.google.firebase:firebase-firestore-ktx")
+    implementation("com.google.firebase:firebase-storage-ktx")
+    
+    // Media3 (ExoPlayer)
+    implementation(libs.media3.ui)
+    implementation(libs.media3.exoplayer)
+    
+    // Google Play Services
+    implementation("com.google.android.gms:play-services-auth:20.7.0")
+    implementation("com.google.android.gms:play-services-base:18.3.0")
+    implementation("com.google.android.gms:play-services-basement:18.3.0")
+    implementation("com.google.android.gms:play-services-tasks:18.1.0")
+    
+    // Glide for image loading
     implementation("com.github.bumptech.glide:glide:4.16.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
+    
+    // Testing
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.espresso.core)
 }
